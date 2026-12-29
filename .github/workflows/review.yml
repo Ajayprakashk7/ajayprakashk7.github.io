@@ -1,0 +1,23 @@
+name: Review checks
+on:
+  push:
+    branches: [audit-verify-dec30]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          python3 -m unittest test_repository
+      - run: |
+          node --check script.js
